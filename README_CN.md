@@ -36,7 +36,7 @@
 | `milestones/milestone_75pct.safetensors` | 进化时光机 · 75% 句式与人物稳定 | 5,850 | `1.3855` | 210.01 MB |
 | `milestones/milestone_100pct.safetensors` | 进化时光机 · 100% 预训练完成体（与 `best_val.pt` 比特一致） | 7,800 | `1.3675` | 210.01 MB |
 
-> 5 份里程碑从 FP32（各 `420.03 MB`）无损转为纯 BF16 `.safetensors`（各 `210.01 MB`），总上传体积从 `2,520.21 MB` 降至 `1,470.07 MB`（瘦身 **1.03 GB**），并已通过逐一实机加载与与原 `.pt` 贪婪生成逐字一致校验。
+> 5 份里程碑从 FP32（各 `420.03 MB`）转为纯 BF16 `.safetensors`（各 `210.01 MB`），总上传体积从 `2,520.21 MB` 降至 `1,470.07 MB`（瘦身 **1.03 GB**）；经实机加载校验，在探针集上贪婪输出与原 `.pt` 权重一致（greedy outputs matched on our probe set）。
 
 ---
 
@@ -49,8 +49,12 @@ python -m venv .venv
 # 激活虚拟环境后：
 pip install -r requirements.txt
 
-# 指向你下载好的 model_hub 目录即可开玩：
-python app/server.py --ckpt-dir /path/to/model_hub --open-browser
+# 一键下载 7 份纯 BF16 .safetensors 权重到 ./model_hub
+# （若环境仍是旧版 huggingface_hub，可使用等效命令：huggingface-cli download baibai007/world-lit-nanochat --local-dir model_hub）
+hf download baibai007/world-lit-nanochat --local-dir model_hub
+
+# 启动文豪活字工坊并加载 ./model_hub：
+python app/server.py --ckpt-dir model_hub --open-browser
 ```
 
 Windows 用户也可直接双击 `3_离线开玩_文豪工坊.bat`（自动查找本地 `.venv\Scripts\python.exe`，也可通过 `set PYTHON_EXE=路径` 覆盖）。
@@ -105,8 +109,8 @@ Windows 用户也可直接双击 `3_离线开玩_文豪工坊.bat`（自动查�
 
 本项目严格拆分**源码**与**模型权重**许可：
 
-- **源代码、评测脚本、离线网页与文档**：沿用上游 `karpathy/nanochat` 的 [MIT License](./LICENSE)（详见 [`NOTICE`](./NOTICE)）。
-- **模型权重与里程碑快照（Open Weights）**：适用独立的 [研究用途非商用开放权重许可](./LICENSE-WEIGHTS)。
+- **源代码、评测脚本、离线网页与文档**：沿用上游 `karpathy/nanochat` 的 [MIT License](./LICENSE)——MIT **仅覆盖代码与文档**（详见 [`NOTICE`](./NOTICE)）。
+- **模型权重与里程碑快照（Open Weights）**：**不适用 MIT**，适用独立的 [研究用途非商用开放权重许可](./LICENSE-WEIGHTS)（`LICENSE-WEIGHTS`）。
 
 > 模型权重仅限学术研究与技术演示，严禁商用（不是我小气，是我怕被起诉）。
 >

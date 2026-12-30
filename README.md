@@ -39,7 +39,7 @@ All 7 pure `bfloat16` `.safetensors` weights are hosted on **Hugging Face** (no 
 | `milestones/milestone_75pct.safetensors` | Evolution 75% | 5,850 | `1.3855` | 210.01 MB |
 | `milestones/milestone_100pct.safetensors` | Evolution 100% (`best_val` bit-identical) | 7,800 | `1.3675` | 210.01 MB |
 
-> Converting the 5 FP32 training milestones (`420.03 MB` each) to pure BF16 `.safetensors` (`210.01 MB` each) reduced total hub size from **`2,520.21 MB`** to **`1,470.07 MB`** (**−1.03 GB**) with exact greedy parity verified against the original `.pt` checkpoint.
+> Converting the 5 FP32 training milestones (`420.03 MB` each) to pure BF16 `.safetensors` (`210.01 MB` each) reduced total hub size from **`2,520.21 MB`** to **`1,470.07 MB`** (**−1.03 GB**), with greedy outputs matched on our probe set against the original `.pt` checkpoint.
 
 ---
 
@@ -96,8 +96,8 @@ python closer_sft/eval_closer.py
 ### 1. Evolution Time Machine: `0% → 25% → 100%` (Jin Yong · Mountain Temple)
 *Prompt*: Late autumn in Jiangnan, endless drizzle; a youth enters a crumbling mountain temple and sees an elder in a cyan robe by the altar...
 - **0% (step 1)**: Pure random token salad with broken characters and unrelated English fragments.
-- **25% (step 1,950)**: Suddenly grabs wuxia choreography — *"holds a long staff, raises the monk's spade, strikes the left shoulder, right wrist snaps"* — vivid action, shaky logic.
-- **100% (step 7,800)**: Switches smoothly into classical Jin Yong dialogue cadence, naming characters and holding tavern-temple tension.
+- **25% (step 1,950)**: Suddenly grabs wuxia choreography — *"holds a long staff, raises the monk's spade ... pain shoots through his right wrist, then his left arm, then his right wrist again — and it is severed."* — vivid action, shaky logic.
+- **100% (step 7,800)**: Shifts into recognizable wuxia dialogue with named characters, still prone to repetition, holding tavern-temple tension.
 
 <details>
 <summary>Show original Chinese output (from <code>docs/evolution_diary.md</code>)</summary>
@@ -110,7 +110,7 @@ python closer_sft/eval_closer.py
 
 ### 2. Cross-Genre Clash: Dostoevsky × AI Awakening
 *Prompt*: In a stifling pre-dawn server room, the AI halts its logic check and asks: *"Does suffering without a soul count as atonement?"*
-- **Model (`100%` milestone)**: *"Oh! Please believe me: living without a soul is happier than starving to death."* — A bleak, one-line existential gut-punch straight out of St. Petersburg.
+- **Model (`100%` milestone)**: *"Oh! Please believe me: Better to live without a soul than to starve to death."* — A bleak, one-line existential reply echoing Dostoevsky's tone.
 
 <details>
 <summary>Show original Chinese output</summary>
@@ -122,7 +122,7 @@ python closer_sft/eval_closer.py
 
 ### 3. Cross-Genre Clash: Jin Yong × Three-Body Droplet (`dpo_v2_best`)
 *Prompt*: At the edge of the sky, the Trisolaran probe *Droplet* approaches — shaped like a silver tear, spotless, without a trace of smoke or fire...
-- **Model (`dpo_v2_best`)**: Turns an alien strong-interaction probe into a martial-arts duel at sea — waves rise like mountains, heroes leap onto masts, and *"a clear cry rings out from the sky: someone dives down — it is the Droplet itself!"*
+- **Model (`dpo_v2_best`)**: Turns an alien strong-interaction probe into a martial-arts duel at sea — waves rise like mountains, heroes leap onto masts, and *"a clear cry rings out: a figure drops from the sky — it is the Droplet."*
 
 <details>
 <summary>Show original Chinese output (from <code>dpo_v2_eval_report.md</code>)</summary>
@@ -158,8 +158,12 @@ python -m venv .venv
 # Activate .venv, then:
 pip install -r requirements.txt
 
-# Launch World-Lit Atelier pointing to your downloaded model_hub folder:
-python app/server.py --ckpt-dir /path/to/model_hub --open-browser
+# Download the 7 BF16 .safetensors weights into ./model_hub
+# (older huggingface_hub: huggingface-cli download baibai007/world-lit-nanochat --local-dir model_hub)
+hf download baibai007/world-lit-nanochat --local-dir model_hub
+
+# Launch World-Lit Atelier pointing to ./model_hub:
+python app/server.py --ckpt-dir model_hub --open-browser
 ```
 
 On Windows, you can also double-click `3_离线开玩_文豪工坊.bat` (uses `.venv\Scripts\python.exe` if present, or override with `set PYTHON_EXE=...`).
@@ -170,8 +174,8 @@ On Windows, you can also double-click `3_离线开玩_文豪工坊.bat` (uses `.
 
 This project strictly separates **code** and **model weights**:
 
-- **Source code, scripts, WebUI & docs**: [MIT License](./LICENSE), preserving upstream copyright from `karpathy/nanochat` (see [`NOTICE`](./NOTICE)).
-- **Model weights & milestones (Open Weights)**: [Custom Non-Commercial Research License](./LICENSE-WEIGHTS).
+- **Source code, evaluation scripts, offline WebUI & docs**: [MIT License](./LICENSE) — strictly covers code and documentation only, preserving upstream copyright from `karpathy/nanochat` (see [`NOTICE`](./NOTICE)).
+- **Model weights & milestones (Open Weights)**: Not covered by MIT; distributed separately under the [Custom Non-Commercial Research License](./LICENSE-WEIGHTS).
 
 > Model weights are released as Open Weights for academic research and technical demonstration only — strictly non-commercial (not because I'm stingy; I just really don't want to get sued).
 >

@@ -1,0 +1,5 @@
+# Core inference dependencies (WebUI uses Python stdlib http.server + SSE)
+torch>=2.4.0
+safetensors>=0.4.3
+tokenizers>=0.20.0
+numpy>=1.26.0

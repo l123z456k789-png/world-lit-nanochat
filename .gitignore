@@ -1,0 +1,38 @@
+# Working directory, staging area, caches, and logs
+.work/
+raw/
+logs/
+*.log
+
+# Virtual environments & Python artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Model weights, binaries, and checkpoints (hosted separately on Hugging Face)
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.ckpt
+*.onnx
+
+# Copyrighted / user-supplied books, manuscripts, and raw corpora
+*.epub
+*.pdf
+*.mobi
+*.azw3
+*.jsonl
+
+# Notebooks & local scratch / OS files
+*.ipynb
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.tmp
+.env
+.env.*

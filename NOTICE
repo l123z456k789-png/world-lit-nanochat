@@ -1,0 +1,36 @@
+NOTICE
+======
+
+world-lit-nanochat
+A 110M From-Scratch Chinese Literary Style Model (Open Weights for Research)
+
+Upstream Attribution
+--------------------
+The Transformer pretraining architecture and core design patterns in this
+repository are adapted from `karpathy/nanochat` by Andrej Karpathy, licensed
+under the MIT License:
+  https://github.com/karpathy/nanochat
+
+Key modifications made in world-lit-nanochat:
+- Added a custom 16,384-token Chinese BPE tokenizer with 48 structured control
+  tokens (4 system + 10 genre + 31 author tokens + 3 narrative form tokens).
+- Disabled value-embedding lookup tables (`use_value_embeds=False`) to save
+  75.50M lookup parameters and fit a 110.10M total (84.93M Transformer core)
+  model comfortably on a single 8 GB consumer GPU.
+- Added post-training DPO anti-repetition alignment (`dpo/`, `dpo_v2/`) and
+  short-story natural-ending SFT (`closer_sft/`).
+- Built a 100% offline local WebUI ("World-Lit Atelier / 文豪活字工坊") with
+  zero third-party web framework dependencies (Python stdlib http.server + SSE),
+  supporting N-way logit blending ("Style Mixer"), Evolution Time Machine,
+  and bilingual Chinese/English UI toggle.
+- Added native `.safetensors` inference loading with backward compatibility
+  for original `.pt` checkpoints.
+
+License Separation
+------------------
+- Source code, evaluation scripts, WebUI, and documentation: MIT License
+  (see `LICENSE`).
+- Model weights, milestone snapshots, and tokenizer artifacts: Custom
+  Non-Commercial Research Open Weights License (see `LICENSE-WEIGHTS`).
+  No copyrighted books or raw training corpora are distributed in this
+  repository or in the accompanying model hub packages.

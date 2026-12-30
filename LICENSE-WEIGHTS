@@ -1,0 +1,64 @@
+WORLD-LIT-NANOCHAT NON-COMMERCIAL RESEARCH OPEN WEIGHTS LICENSE
+Version 1.0 (world-lit-research-noncommercial)
+
+Notice: Model weights are released as Open Weights for academic research and
+technical demonstration only — strictly non-commercial (not because I'm stingy;
+I just really don't want to get sued).
+中文说明：模型权重仅限学术研究与技术演示，严禁商用（不是我小气，是我怕被起诉）。
+
+1. Definitions
+   - "Weights" means all released model parameter files (including `.safetensors`
+     checkpoints and milestone snapshots), configuration files, and accompanying
+     tokenizer files distributed under this license.
+   - "Derivative Weights" means any model weights obtained by fine-tuning,
+     distilling, merging, pruning, quantizing, or otherwise modifying the Weights.
+   - "Commercial Use" means any use intended for or directed toward commercial
+     advantage or monetary compensation, including but not limited to: paid APIs,
+     SaaS products, commercial applications, advertising-supported services,
+     paid content generation, consulting deliverables, or bundling inside a
+     commercial product.
+
+2. Grant of License (Non-Commercial Research & Learning Only)
+   Subject to the terms of this license, you are granted a revocable, worldwide,
+   non-exclusive, royalty-free, non-transferable license to download, copy, run,
+   study, evaluate, and create Derivative Weights strictly for:
+   (a) academic or independent research,
+   (b) personal, non-commercial learning and experimentation, and
+   (c) non-commercial technical demonstration with clear attribution.
+
+3. Restrictions
+   You may NOT:
+   (a) Use the Weights or Derivative Weights for any Commercial Use;
+   (b) Distribute, sublicense, or redistribute the Weights or Derivative Weights
+       for commercial purposes or behind a paywall;
+   (c) Remove or obscure this license, copyright notices, or the living-author
+       and non-endorsement disclaimers;
+   (d) Present generated outputs as genuine, authored, or endorsed works of any
+       real living or deceased author, or use the Weights to impersonate,
+       defame, harass, or infringe the legal rights of any individual.
+
+4. Redistribution of Derivative Weights
+   If you share non-commercial Derivative Weights for research purposes, you MUST
+   include a copy of this license (`LICENSE-WEIGHTS`), clearly indicate that the
+   artifact is derived from `world-lit-nanochat`, and apply terms at least as
+   restrictive regarding Commercial Use.
+
+5. Living-Author & Content Disclaimer
+   All generated outputs are purely statistical stylistic simulations learned
+   from text patterns and do NOT represent the views, voice, endorsement, or
+   works of any living author.
+   模型生成的全部内容均为统计语言模型对文本风格特征的模拟，不代表任何在世作家
+   本人立场、观点或作品。
+
+6. No Warranty & Limitation of Liability
+   THE WEIGHTS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO MERCHANTABILITY, FITNESS FOR A
+   PARTICULAR PURPOSE, TITLE, OR NON-INFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR CONTRIBUTORS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY
+   ARISING FROM OR IN CONNECTION WITH THE USE OF THE WEIGHTS OR THEIR OUTPUTS.
+
+7. Third-Party Rights
+   This license does not grant any rights to third-party literary works,
+   trademarks, or copyrighted source texts. Users are solely responsible for
+   ensuring their use of the Weights and any generated outputs complies with
+   applicable copyright and local laws.

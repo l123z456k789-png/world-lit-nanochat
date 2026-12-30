@@ -1,0 +1,11 @@
+const fs = require("fs");
+const path = require("path");
+const html = fs.readFileSync(path.resolve(__dirname, "..", "app", "static", "index.html"), "utf8");
+const scripts = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)].map(m => m[1]);
+const js = scripts.join("\n");
+new Function(js);
+const htmlIds = new Set([...html.matchAll(/\bid\s*=\s*"([^"]+)"/g)].map(m => m[1]));
+const refIds = new Set([...js.matchAll(/\$\("([^"]+)"\)/g)].map(m => m[1]));
+const missing = [...refIds].filter(id => !htmlIds.has(id));
+console.log("JS syntax OK | htmlIds:", htmlIds.size, "| refIds:", refIds.size, "| missing DOM IDs:", missing);
+if (missing.length) process.exit(1);
